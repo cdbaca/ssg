@@ -6,7 +6,6 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     
     <link rel="stylesheet" href="static/styles.css" type="text/css">
-    <link rel="stylesheet" href="static/tufte.css" type="text/css">
     
     <title>Roots to Branches</title>
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RSS">
@@ -37,9 +36,22 @@
         
 
         
-<div class="box post">
-    <h1 class="post-title">TIL: 11-18-22</h1>
-    <p>I came across an issue today with the generator I've written. If I write multiple posts in a day, the RSS feed may not pick up the newest post, because all the original post dates were set to today's date, but a time of 00:00:00 CST. So if it doesn't sort it properly, a feed reader may not pick up the newest post of the day because it could get pushed to the bottom of the list of today's posts instead of the top.</p>
+<article class="box post">
+    <header class="post-header">
+        <h1 class="post-title">TIL: 11-18-22</h1>
+        <div class="post-meta">
+            <time datetime="2022-11-18">November 18, 2022</time>
+            
+            <span class="post-meta-sep" aria-hidden="true">·</span>
+            <span class="post-tags">
+                <a href="tags/TIL.html">TIL</a>, <a href="tags/python.html">python</a>
+            </span>
+            
+        </div>
+    </header>
+
+    <div class="post-body">
+        <p>I came across an issue today with the generator I've written. If I write multiple posts in a day, the RSS feed may not pick up the newest post, because all the original post dates were set to today's date, but a time of 00:00:00 CST. So if it doesn't sort it properly, a feed reader may not pick up the newest post of the day because it could get pushed to the bottom of the list of today's posts instead of the top.</p>
 
 <p>To fix that, I introduced datetimes to my "create a post" script, and then had to manipulate that datetime string to do what I needed in the creation of the data structures for the site. E.g., I wanted only the date (not the time) to show up on the index page, but I want them in order of writing in reverse. I also wanted the feed to be in reverse order of writing so that even if I post multiple times a day, feed readers will pick up the newest post.</p>
 
@@ -69,17 +81,8 @@ posts_copy = deepcopy(posts)
 
 <p>I like programming, but that was maddening.</p>
 
-
-    
-        <p><strong>Tagged:</strong>
-        
-            <a href="tags/TIL.html">TIL</a>, 
-        
-            <a href="tags/python.html">python</a>
-        
-        </p>
-    
-</div>
+    </div>
+</article>
 
 
         

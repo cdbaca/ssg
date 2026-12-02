@@ -1,18 +1,22 @@
 {% extends "base.html" %}
 {% block feed %}<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RSS">{% endblock %}
 {% block content %}
-<div class="box post">
-    <h1 class="post-title">{{ data.metadata["title"] }}</h1>
-    {{ data.content }}
+<article class="box post">
+    <header class="post-header">
+        <h1 class="post-title">{{ data.metadata["title"] }}</h1>
+        <div class="post-meta">
+            <time datetime="{{ data.metadata['date'].strftime('%Y-%m-%d') }}">{{ data.metadata['date'].strftime('%B %-d, %Y') }}</time>
+            {% if data.metadata["tags"][0] != '' %}
+            <span class="post-meta-sep" aria-hidden="true">·</span>
+            <span class="post-tags">
+                {% for tag in data.metadata["tags"] %}<a href="tags/{{ tag }}.html">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+            </span>
+            {% endif %}
+        </div>
+    </header>
 
-    {% if data.metadata["tags"][0] != '' %}
-        <p><strong>Tagged:</strong>
-        {% for tag in data.metadata["tags"] %}
-            <a href="tags/{{ tag }}.html">{{ tag }}</a>{% if not loop.last %}, {% endif %}
-        {% endfor %}
-        </p>
-    {% else %}
-        <p><strong>Tagged:</strong> no tags</p>
-    {% endif %}
-</div>
+    <div class="post-body">
+        {{ data.content }}
+    </div>
+</article>
 {% endblock %}

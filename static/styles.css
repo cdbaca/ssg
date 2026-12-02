@@ -1,28 +1,54 @@
+/*
+ * Roots to Branches — site styles
+ * Palette and type follow the Bloggy editor: a quiet forest / desert theme
+ * (parchment, bark, maroon, sage, forest green) with a "forest night" dark mode.
+ */
+
 :root {
-    /* Fonts */
-    --serif-font: Georgia, "Times New Roman", Times, serif;
+    /* Fonts — ui-serif is New York on Apple devices */
+    --serif-font: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype",
+        Palatino, Georgia, Cambria, "Times New Roman", serif;
     --sans-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
         Helvetica, Arial, sans-serif;
-    --mono-font: Consolas, Menlo, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+    --mono-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
     /* Type scale */
-    --base-fontsize: 1.05rem;
-    --line-height: 1.7;
+    --base-fontsize: 1.0625rem;   /* 17px */
+    --line-height: 1.65;
 
-    /* Colors */
-    --bg: #faf9f7;
-    --text: #1a1a1a;
-    --text-light: #6b6b6b;
-    --text-lighter: #9a9a9a;
-    --border: #e2ded8;
-    --border-light: #edeae5;
-    --accent: #690707;
-    --accent-hover: #8a0a0a;
-    --bg-subtle: #f3f1ee;
+    /* Colors (light: parchment) */
+    --bg: #f6f1e7;            /* parchment */
+    --bg-subtle: #eee7d9;     /* slightly deeper parchment, for code / chips */
+    --text: #2b2620;          /* bark */
+    --text-light: #5d554a;    /* softened bark, for secondary prose */
+    --text-lighter: #687a68;  /* sage — dates, labels, meta */
+    --heading: #2f4a3a;       /* forest */
+    --border: #ddd3c1;
+    --border-light: #e8e0d0;
+    --accent: #6e2a35;        /* maroon */
+    --accent-hover: #8c3644;
+    --selection: #e8d6d1;     /* dusty rose */
 
     /* Spacing */
-    --content-max: 680px;
+    --content-max: 700px;
     --page-padding: 2rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* "Forest night" */
+        --bg: #18221c;
+        --bg-subtle: #1f2b24;
+        --text: #dcd3c0;          /* sand */
+        --text-light: #b3ab99;
+        --text-lighter: #82957f;  /* moss, nudged lighter for readability */
+        --heading: #a9bfa4;       /* pale fern */
+        --border: #2f3d34;
+        --border-light: #253129;
+        --accent: #c06b78;        /* rosewood, lifted so links read on dark bg */
+        --accent-hover: #d6828f;
+        --selection: #4a2c32;     /* deep wine */
+    }
 }
 
 /* ─── Reset & Base ─── */
@@ -39,7 +65,7 @@ html, body {
 }
 
 html {
-    font-family: var(--sans-font);
+    font-family: var(--serif-font);
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
 }
@@ -49,6 +75,12 @@ body {
     background: var(--bg);
     font-size: var(--base-fontsize);
     line-height: var(--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--selection);
 }
 
 /* ─── Links ─── */
@@ -58,6 +90,7 @@ a:visited {
     color: var(--accent);
     text-decoration: underline;
     text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: text-decoration-color 0.2s ease, color 0.2s ease;
 }
@@ -73,7 +106,7 @@ a:hover {
     min-height: 100%;
     display: grid;
     grid-auto-rows: auto;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 1.5rem;
     padding: 0 var(--page-padding);
     max-width: 1200px;
@@ -104,8 +137,9 @@ a:hover {
     letter-spacing: -0.01em;
 }
 
-.logo h1 a {
-    color: var(--text);
+.logo h1 a,
+.logo h1 a:visited {
+    color: var(--heading);
     text-decoration: none;
 }
 
@@ -120,17 +154,17 @@ a:hover {
     align-items: center;
 }
 
-/* Nav links — replacing the form/button approach in CSS */
-.buttons a {
+.buttons a,
+.buttons a:visited {
     font-family: var(--sans-font);
-    font-size: 0.825rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-light);
+    color: var(--text-lighter);
     text-decoration: none;
     padding: 0.3rem 0.6rem;
-    border-radius: 3px;
+    border-radius: 4px;
     transition: color 0.2s ease, background 0.2s ease;
 }
 
@@ -140,7 +174,7 @@ a:hover {
     text-decoration: none;
 }
 
-/* Keep button styles for the lift calculator */
+/* Buttons (lift calculator) */
 button,
 input[type="submit"],
 input[type="reset"],
@@ -164,30 +198,55 @@ input[type="submit"]:hover {
 
 /* ─── Typography ─── */
 
-h1, h2, h3, h4, h5 {
+h1, h2, h3, h4, h5, h6 {
     font-family: var(--serif-font);
-    font-weight: normal;
+    font-weight: 600;
     line-height: 1.3;
+    color: var(--heading);
     margin-top: 2rem;
     margin-bottom: 0.75rem;
     padding: 0;
 }
 
-h1 { font-size: 2rem; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.25rem; font-style: italic; }
-h4 { font-size: 1.1rem; }
-h5 { font-size: 1rem; }
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.05rem; }
+h5, h6 { font-size: 1rem; }
 
 p {
     margin-top: 0;
     margin-bottom: 1.25rem;
 }
 
-ul {
-    list-style-type: none;
+/* List components (nav, post lists, tags, blogroll) have no bullets;
+   lists inside post / page prose get theirs back below. */
+.post-list,
+.posts-box ul,
+.tag-box ul,
+.blogroll ul,
+.lift-box ul {
+    list-style: none;
     padding: 0;
     margin: 0;
+}
+
+/* Small uppercase section labels, shared across the site */
+.posts h2,
+.photos h2,
+.blogroll h2,
+.year-heading {
+    font-family: var(--sans-font);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-lighter);
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-light);
 }
 
 /* ─── Homepage Layout ─── */
@@ -201,17 +260,15 @@ ul {
 }
 
 .about h2 {
-    font-family: var(--serif-font);
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     font-style: italic;
     font-weight: normal;
-    color: var(--text);
+    color: var(--heading);
     margin-top: 0;
 }
 
 .about p {
     color: var(--text-light);
-    font-size: 0.975rem;
 }
 
 .posts {
@@ -219,21 +276,10 @@ ul {
     grid-row: 3;
 }
 
-.posts h2 {
-    font-family: var(--serif-font);
-    font-size: 0.8rem;
-    font-style: normal;
-    font-weight: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-lighter);
-    margin-top: 0;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-light);
-}
-
-.post-list li {
+/* Shared row style for every list of posts / tags */
+.post-list li,
+.posts-box ul li,
+.tag-box ul li {
     padding: 0.6rem 0;
     border-bottom: 1px solid var(--border-light);
     display: flex;
@@ -243,23 +289,31 @@ ul {
     flex-wrap: wrap;
 }
 
-.post-list li a {
+.post-list li a,
+.posts-box ul li a,
+.tag-box ul li a,
+.post-list li a:visited,
+.posts-box ul li a:visited,
+.tag-box ul li a:visited {
     font-family: var(--serif-font);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     color: var(--text);
     text-decoration: none;
     flex: 1;
 }
 
-.post-list li a:hover {
+.post-list li a:hover,
+.posts-box ul li a:hover,
+.tag-box ul li a:hover {
     color: var(--accent);
 }
 
-.post-list .post-date {
+.post-date {
+    font-family: var(--sans-font);
     font-size: 0.8rem;
     color: var(--text-lighter);
     white-space: nowrap;
-    font-family: var(--sans-font);
+    font-variant-numeric: tabular-nums;
 }
 
 .photos {
@@ -268,29 +322,10 @@ ul {
     align-self: start;
 }
 
-.photos .sectionheader h2,
-.photos h2 {
-    font-family: var(--serif-font);
-    font-size: 0.8rem;
-    font-style: normal;
-    font-weight: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-lighter);
-    margin-top: 0;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-light);
-}
-
 .photos-box {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 4px;
-}
-
-.photos-box ul {
-    display: contents;
 }
 
 .photos-box a img {
@@ -298,6 +333,7 @@ ul {
     height: 160px;
     object-fit: cover;
     display: block;
+    border-radius: 2px;
     transition: opacity 0.2s ease;
 }
 
@@ -314,23 +350,17 @@ ul {
 }
 
 .blogroll h2 {
-    font-family: var(--serif-font);
-    font-size: 0.8rem;
-    font-style: normal;
-    font-weight: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-lighter);
-    margin-top: 0;
-    margin-bottom: 1.25rem;
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 .blogroll ul li {
-    padding: 0.3rem 0;
+    padding: 0.25rem 0;
 }
 
-.blogroll ul li a {
-    font-size: 0.9rem;
+.blogroll ul li a,
+.blogroll ul li a:visited {
+    font-size: 0.95rem;
     color: var(--text-light);
 }
 
@@ -338,7 +368,7 @@ ul {
     color: var(--accent);
 }
 
-/* ─── Content Pages (post, about, posts list, tags) ─── */
+/* ─── Content Pages (post, about, now, posts list, tags) ─── */
 
 .post,
 .about-box,
@@ -347,81 +377,24 @@ ul {
 .lift-box {
     grid-column: 2 / span 8;
     grid-row: 2;
+    width: 100%;
     max-width: var(--content-max);
     padding-bottom: 4rem;
 }
 
-/* Post title */
-.post h1.post-title {
-    font-family: var(--serif-font);
-    font-size: 2rem;
-    font-weight: normal;
-    line-height: 1.25;
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-}
-
-/* Post meta / tags */
-.post p strong {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-lighter);
-    font-family: var(--sans-font);
-    font-weight: 500;
-}
-
-.post p a[href*="tags"] {
-    font-size: 0.825rem;
-    color: var(--text-light);
-    text-decoration: none;
-    background: var(--bg-subtle);
-    padding: 0.1rem 0.4rem;
-    border-radius: 3px;
-    border: 1px solid var(--border-light);
-    transition: border-color 0.2s, color 0.2s;
-}
-
-.post p a[href*="tags"]:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-}
-
-/* Posts list page */
+/* Page titles */
+.about-box h1,
 .posts-box h1,
 .tag-box h1 {
-    font-family: var(--serif-font);
-    font-size: 1.75rem;
-    font-weight: normal;
+    font-size: 1.875rem;
     margin-top: 0;
+}
+
+.posts-box h1,
+.tag-box h1 {
     margin-bottom: 2rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--border);
-}
-
-.posts-box ul li,
-.tag-box ul li {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--border-light);
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-.posts-box ul li a,
-.tag-box ul li a {
-    font-family: var(--serif-font);
-    font-size: 1rem;
-    color: var(--text);
-    text-decoration: none;
-    flex: 1;
-}
-
-.posts-box ul li a:hover,
-.tag-box ul li a:hover {
-    color: var(--accent);
 }
 
 /* Year grouping on posts list page */
@@ -430,19 +403,180 @@ ul {
 }
 
 .year-heading {
-    font-family: var(--sans-font);
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--text-lighter);
     margin-top: 2.5rem;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.4rem;
+    margin-bottom: 0.25rem;
+    border-bottom-color: var(--border);
+}
+
+.year-group:first-of-type .year-heading {
+    margin-top: 0;
+}
+
+/* ─── Post header ─── */
+
+.post-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--border);
 }
 
-/* ─── Now Page Timeline ─── */
+.post h1.post-title {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--heading);
+    margin: 0 0 0.6rem;
+}
+
+.post-meta {
+    font-family: var(--sans-font);
+    font-size: 0.825rem;
+    color: var(--text-lighter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+
+.post-meta a,
+.post-meta a:visited {
+    color: var(--text-lighter);
+}
+
+.post-meta a:hover {
+    color: var(--accent);
+}
+
+/* ─── Prose: post bodies, about, now ─── */
+
+.post-body > :first-child {
+    margin-top: 0;
+}
+
+.post-body a,
+.about-box p a {
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.post-body a:hover,
+.about-box p a:hover {
+    text-decoration-color: var(--accent-hover);
+}
+
+.post-body h1 { font-size: 1.6rem; }
+.post-body h2 { font-size: 1.4rem; margin-top: 2.5rem; }
+.post-body h3 { font-size: 1.2rem; margin-top: 2rem; }
+.post-body h4 { font-size: 1.05rem; }
+
+.post-body ul,
+.post-body ol,
+.about-box ul,
+.about-box ol {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+}
+
+.post-body ul,
+.about-box ul {
+    list-style: disc;
+}
+
+.post-body ol,
+.about-box ol {
+    list-style: decimal;
+}
+
+.post-body ul ul,
+.about-box ul ul {
+    list-style: circle;
+}
+
+.post-body li ul,
+.post-body li ol,
+.about-box li ul,
+.about-box li ol {
+    margin: 0.25rem 0 0;
+}
+
+.post-body li,
+.about-box li {
+    padding-left: 0.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.post-body li::marker,
+.about-box li::marker {
+    color: var(--text-lighter);
+}
+
+.post-body li > p {
+    margin-bottom: 0.5rem;
+}
+
+.post-body blockquote {
+    margin: 1.5rem 0;
+    padding: 0.1rem 0 0.1rem 1.25rem;
+    border-left: 3px solid var(--border);
+    color: var(--text-light);
+}
+
+.post-body blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.post-body code {
+    font-family: var(--mono-font);
+    font-size: 0.85em;
+    background: var(--bg-subtle);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+}
+
+.post-body pre {
+    font-family: var(--mono-font);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    margin: 0 0 1.5rem;
+    overflow-x: auto;
+}
+
+.post-body pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+}
+
+.post-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.post-body hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    width: 40%;
+    margin: 2.5rem auto;
+}
+
+.post-body table {
+    border-collapse: collapse;
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+}
+
+.post-body th,
+.post-body td {
+    border-bottom: 1px solid var(--border-light);
+    padding: 0.4rem 0.75rem 0.4rem 0;
+    text-align: left;
+}
+
+/* ─── Now Page ─── */
 
 .now-content h2 {
     font-family: var(--sans-font);
@@ -452,64 +586,34 @@ ul {
     letter-spacing: 0.12em;
     color: var(--text-lighter);
     margin-top: 3rem;
-    margin-bottom: 1.5rem;
-    padding: 0.5rem 0 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+    padding: 0.4rem 0 0.4rem 0.9rem;
     border-left: 3px solid var(--accent);
-    border-bottom: none;
+}
+
+.now-content h2:first-child {
+    margin-top: 0;
 }
 
 .now-content h3 {
-    font-family: var(--serif-font);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-style: italic;
     font-weight: normal;
-    color: var(--text-light);
+    color: var(--heading);
     margin-top: 1.5rem;
     margin-bottom: 0.4rem;
 }
 
-.now-content ul {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-    margin-bottom: 1rem;
-}
-
-.now-content ul li {
-    padding: 0.15rem 0;
-    font-size: 0.975rem;
-    color: var(--text);
-}
-
-@media (prefers-color-scheme: dark) {
-    .now-content ul li {
-        color: var(--text);
-    }
-}
-
-/* About page */
-.about-box h1 {
-    font-family: var(--serif-font);
-    font-size: 2rem;
-    font-weight: normal;
-    margin-top: 0;
-}
+/* ─── About page ─── */
 
 .about-box h3 {
     font-style: italic;
+    font-weight: normal;
     color: var(--text-light);
 }
 
-.about-box ul {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-}
+/* ─── Lift calculator ─── */
 
-.about-box ul li {
-    padding: 0.2rem 0;
-    font-size: 0.975rem;
-}
-
-/* Lift calculator */
 .lift-box h2 {
     margin-top: 0;
 }
@@ -520,12 +624,13 @@ ul {
     padding: 0.4rem 0.6rem;
     border: 1px solid var(--border);
     border-radius: 4px;
-    background: var(--bg);
+    background: var(--bg-subtle);
     color: var(--text);
     margin-right: 0.5rem;
 }
 
-/* Photos full page */
+/* ─── Photos full page ─── */
+
 .photos-box.full-page {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -537,21 +642,7 @@ ul {
 }
 
 .photos-box.full-page a img {
-    width: 100%;
     height: 220px;
-    object-fit: cover;
-    display: block;
-    transition: opacity 0.2s ease;
-}
-
-.photos-box.full-page a:hover img {
-    opacity: 0.85;
-}
-
-/* ─── Tags page ─── */
-
-.tag-box ul li a {
-    font-size: 0.9rem;
 }
 
 /* ─── Footer ─── */
@@ -567,12 +658,14 @@ ul {
     padding: 1.5rem 0 2rem;
     margin-top: 3rem;
     border-top: 1px solid var(--border);
+    font-family: var(--sans-font);
     font-size: 0.825rem;
     color: var(--text-lighter);
 }
 
-.footer a {
-    color: var(--text-light);
+.footer a,
+.footer a:visited {
+    color: var(--text-lighter);
     text-decoration: none;
 }
 
@@ -586,10 +679,6 @@ ul {
     align-items: center;
 }
 
-.footer .links p {
-    margin: 0;
-}
-
 .footer .banner img {
     height: 20px;
     width: auto;
@@ -601,19 +690,27 @@ ul {
     opacity: 1;
 }
 
+@media (prefers-color-scheme: dark) {
+    .footer .banner img {
+        opacity: 0.4;
+        filter: invert(1);
+    }
+
+    .footer .banner img:hover {
+        opacity: 0.7;
+    }
+}
+
 /* ─── Responsive ─── */
 
 @media (max-width: 768px) {
 
-    /* Container */
     .container {
-        grid-template-columns: 1fr;
-        padding: 0 1rem;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 1.25rem;
     }
 
-    /* Header — stack logo and nav vertically */
     .header {
-        grid-column: 1 / -1;
         flex-direction: column;
         align-items: flex-start;
         gap: 0.6rem;
@@ -626,10 +723,8 @@ ul {
         width: 100%;
         overflow-x: auto;
         white-space: nowrap;
-        display: flex;
         flex-wrap: nowrap;
         gap: 0.15rem;
-        /* Hide scrollbar visually but keep it functional */
         -ms-overflow-style: none;
         scrollbar-width: none;
     }
@@ -645,50 +740,27 @@ ul {
         padding: 0.3rem 0.5rem;
     }
 
-    /* Homepage — reorder so posts come before photos on mobile */
-    .about {
+    /* Homepage — posts before photos on mobile */
+    .about,
+    .posts,
+    .photos,
+    .blogroll,
+    .footer,
+    .post,
+    .about-box,
+    .posts-box,
+    .tag-box,
+    .lift-box {
         grid-column: 1 / -1;
         grid-row: auto;
-        order: 1;
-        padding-bottom: 1.5rem;
-        margin-bottom: 1.5rem;
     }
 
-    .posts {
-        grid-column: 1 / -1;
-        grid-row: auto;
-        order: 2;
-    }
+    .about    { order: 1; padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+    .posts    { order: 2; }
+    .photos   { order: 3; margin-top: 2rem; }
+    .blogroll { order: 4; margin-top: 1.5rem; padding-top: 1.5rem; }
+    .footer   { order: 5; }
 
-    .photos {
-        grid-column: 1 / -1;
-        grid-row: auto;
-        order: 3;
-        margin-top: 2rem;
-    }
-
-    .blogroll {
-        grid-column: 1 / -1;
-        grid-row: auto;
-        order: 4;
-        margin-top: 1.5rem;
-        padding-top: 1.5rem;
-    }
-
-    .footer {
-        grid-column: 1 / -1;
-        grid-row: auto;
-        order: 5;
-        margin-top: 1.5rem;
-        padding-top: 1.5rem;
-    }
-
-    /* Photos grid — 2 columns on tablet, stays manageable */
-    .photos-box {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Post list items — drop date below title on narrow screens */
     .post-list li,
     .posts-box ul li,
     .tag-box ul li {
@@ -698,40 +770,30 @@ ul {
         padding: 0.75rem 0;
     }
 
-    .post-list .post-date,
-    .posts-box ul li .post-date,
-    .tag-box ul li .post-date {
+    .post-date {
         font-size: 0.75rem;
     }
 
-    /* Content pages */
     .post,
     .about-box,
     .posts-box,
     .tag-box,
     .lift-box {
-        grid-column: 1 / -1;
-        grid-row: auto;
         max-width: 100%;
         padding-bottom: 2rem;
     }
 
-    /* Footer */
+    .post h1.post-title {
+        font-size: 1.6rem;
+    }
+
     .footer {
-        grid-column: 1 / -1;
         flex-direction: column;
         align-items: flex-start;
         gap: 0.75rem;
+        margin-top: 1.5rem;
     }
 
-    /* Images in posts */
-    .post img,
-    .post > p > img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    /* Year headings on posts list */
     .year-heading {
         margin-top: 1.5rem;
     }
@@ -740,14 +802,13 @@ ul {
 @media (max-width: 480px) {
 
     .container {
-        padding: 0 0.875rem;
+        padding: 0 1rem;
     }
 
     .logo h1 {
-        font-size: 1.2rem;
+        font-size: 1.25rem;
     }
 
-    /* Single column photos on very small screens */
     .photos-box {
         grid-template-columns: 1fr;
     }
@@ -756,8 +817,7 @@ ul {
         height: 200px;
     }
 
-    /* Full page photos stay 2-col even on small screens
-       since 1-col would make them very large */
+    /* Full-page photos stay 2-col; 1-col would be huge */
     .photos-box.full-page {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -766,122 +826,7 @@ ul {
         height: 160px;
     }
 
-    /* Slightly smaller base font on very small screens */
     body {
         font-size: 1rem;
-    }
-}
-
-/* Override tufte.css body padding on mobile —
-   tufte sets 12.5% padding which is too narrow on small screens */
-@media (max-width: 768px) {
-    body {
-        width: 100%;
-        padding-left: 0;
-        padding-right: 0;
-        margin: 0;
-    }
-}
-
-/* ─── Dark Mode ─── */
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        /* Match tufte.css dark background exactly so post pages are seamless */
-        --bg: #151515;
-        --text: #dddddd;
-        --text-light: #a0a0a0;
-        --text-lighter: #6e6e6e;
-        --border: #2e2e2e;
-        --border-light: #252525;
-        /* Accent red needs to be brighter to stay readable on dark bg */
-        --accent: #c0392b;
-        --accent-hover: #e74c3c;
-        --bg-subtle: #1e1e1e;
-    }
-
-    /* Logo link needs explicit color since it inherits --text,
-       which the browser was overriding in auto-invert mode */
-    .logo h1 a {
-        color: var(--text);
-    }
-
-    .logo h1 a:hover {
-        color: var(--accent);
-    }
-
-    /* Nav links */
-    .buttons a {
-        color: var(--text-light);
-    }
-
-    .buttons a:hover {
-        color: var(--accent);
-        background: var(--bg-subtle);
-    }
-
-    /* Post list links — light text on dark, red on hover */
-    .post-list li a,
-    .posts-box ul li a,
-    .tag-box ul li a {
-        color: var(--text);
-    }
-
-    .post-list li a:hover,
-    .posts-box ul li a:hover,
-    .tag-box ul li a:hover {
-        color: var(--accent);
-    }
-
-    /* About page list */
-    .about-box ul li {
-        color: var(--text);
-    }
-
-    /* Blogroll links */
-    .blogroll ul li a {
-        color: var(--text-light);
-    }
-
-    .blogroll ul li a:hover {
-        color: var(--accent);
-    }
-
-    /* Footer */
-    .footer a {
-        color: var(--text-light);
-    }
-
-    .footer a:hover {
-        color: var(--accent);
-    }
-
-    .footer .banner img {
-        opacity: 0.4;
-        /* Invert the badge so it's legible on dark bg */
-        filter: invert(1);
-    }
-
-    .footer .banner img:hover {
-        opacity: 0.7;
-    }
-
-    /* Tag pills on post pages */
-    .post p a[href*="tags"] {
-        color: var(--text-light);
-        background: var(--bg-subtle);
-        border-color: var(--border);
-    }
-
-    .post p a[href*="tags"]:hover {
-        color: var(--accent);
-        border-color: var(--accent);
-    }
-
-    /* Lift calculator input */
-    .lift-box input[type="number"] {
-        background: var(--bg-subtle);
-        border-color: var(--border);
-        color: var(--text);
     }
 }
